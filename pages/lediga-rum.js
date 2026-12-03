@@ -13,13 +13,13 @@ export default function LedigaRum({ snapshot }) {
   return (
     <Layout
       title={fromPrice
-        ? `Lediga kontorsrum i Vasastan hösten 2026 – från ${fromPrice}`
-        : 'Lediga kontorsrum hos DG97 hösten 2026'}
+        ? `Lediga kontorsrum i Vasastan – från ${fromPrice}`
+        : 'Lediga kontorsrum hos DG97 i Vasastan'}
       description="Publicerade lediga rum på DG97 vid Odenplan: storlek, datum och hur hyran räknas. Priser anges alltid exkl. moms. Bokning sker på dg97.se."
       path="/lediga-rum"
       breadcrumbs={[{ name: 'Hem', path: '/' }, { name: 'Lediga rum', path: '/lediga-rum' }]}
     >
-      <GuideHero title="Lediga kontorsrum hos DG97 hösten 2026">
+      <GuideHero title="Lediga kontorsrum hos DG97 i Vasastan">
         <p>
           En kort översikt så att du kan räkna på ytan innan du ber om visning.
           Själva bokningen sker på dg97.se.
@@ -112,6 +112,24 @@ export default function LedigaRum({ snapshot }) {
                 guidens artikel om vad ett kontorshotell kostar
               </Link>.
             </p>
+          </aside>
+
+          <aside className="rounded-2xl border border-primary-100 bg-white p-6 md:p-8 mb-10">
+            <h2 className="heading-2 mb-4">Behöver du bara en adress eller ett mötesrum?</h2>
+            <ul className="list-disc pl-6 space-y-2 text-neutral-700">
+              <li>
+                <a href="https://www.dg97.se/foretagsadress-stockholm/" className="text-primary-700 underline underline-offset-4">
+                  Företagsadress i Stockholm på Drottninggatan 97
+                </a>{' '}
+                med posthantering: 500 kr/mån exkl. moms.
+              </li>
+              <li>
+                <a href="https://www.dg97.se/konferensrum-vasastan/" className="text-primary-700 underline underline-offset-4">
+                  Konferensrum i Vasastan
+                </a>{' '}
+                per timme: 500 kr/timme exkl. moms.
+              </li>
+            </ul>
           </aside>
 
           <p className="text-neutral-600 text-sm mb-10">
