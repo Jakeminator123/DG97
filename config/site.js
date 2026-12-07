@@ -36,14 +36,12 @@ const LEDIGA_RUM_CSV_URL = process.env.LEDIGA_RUM_CSV_URL
   || 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQsetIg9Tp7-AAan7ucev64Hqp7Mi4Di3FUFl3pldsMiaWRnqTdkOyYW1GgNgLCJHgsukQ1kKL-plx7/pub?gid=345753643&single=true&output=csv';
 const LEDIGA_RUM_REVALIDATE_SECONDS = 3600;
 
-function referralUrl(url, placement) {
-  const tagged = new URL(url);
-  tagged.searchParams.set('utm_source', 'dg97.org');
-  tagged.searchParams.set('utm_medium', 'referral');
-  tagged.searchParams.set('utm_campaign', 'kontorshotell');
-  tagged.searchParams.set('utm_content', placement);
-  return tagged.toString();
-}
+// UTM-taggning och dg97.se-tjänsterna bor i lib/dg97-links.js (testbar, utan React).
+const { referralUrl, DG97_SERVICES } = require('../lib/dg97-links');
+// Google Maps-länk och koordinater för Drottninggatan 97, 113 60 Stockholm.
+// Koordinaterna är verifierade mot OpenStreetMap Nominatim (husnod 97, 2026-12-07).
+const DG97_MAP_URL = 'https://www.google.com/maps/search/?api=1&query=Drottninggatan%2097%2C%20113%2060%20Stockholm';
+const DG97_GEO = { latitude: 59.34069, longitude: 18.0539 };
 
 module.exports = {
   GUIDE_URL,
@@ -60,4 +58,7 @@ module.exports = {
   LEDIGA_RUM_CSV_URL,
   LEDIGA_RUM_REVALIDATE_SECONDS,
   referralUrl,
+  DG97_SERVICES,
+  DG97_MAP_URL,
+  DG97_GEO,
 };
