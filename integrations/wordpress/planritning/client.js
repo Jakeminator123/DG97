@@ -34,7 +34,7 @@
     title.textContent = id === 23 ? 'Rum 23 – konferensrum' : 'Rum ' + id;
     var tag = document.createElement('p');
     tag.className = 'dg-status';
-    if (id === 23) tag.textContent = 'Konferensrum – hyrs inte ut som kontorsrum';
+    if (id === 23) tag.textContent = 'Konferensrum – hyrs ut per timme, 500 kr/h exkl. moms';
     else if (state === 'loading') tag.textContent = 'Hämtar rumsuppgifter …';
     else if (state === 'error') tag.textContent = 'Kontakta oss för aktuella rumsuppgifter';
     else if (!room) tag.textContent = 'Kontakta oss för information om rummet';

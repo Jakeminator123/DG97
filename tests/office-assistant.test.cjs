@@ -31,7 +31,8 @@ test('assistant knowledge contains only the public room projection and excludes 
   assert.deepEqual(safePublicRooms(rows), facts.rooms);
   const context = buildInstructions({ rooms: rows, checkedAt: facts.checkedAt });
   assert.doesNotMatch(context, /PRIVATE-TENANT|SECRET-SOURCE|12000|Rum 23:/);
-  assert.match(context, /Rum 23 är konferensrum och hyrs inte ut som kontorsrum, men kan bokas per timme/);
+  assert.match(context, /Rum 23 är konferensrum och hyrs ut per timme \(500 kr\/h exkl\. moms\)/);
+  assert.doesNotMatch(context, /hyrs inte ut/i);
   assert.match(context, /Rum 20: 10 kvm/);
   assert.match(context, /obetrott/);
 });
@@ -51,7 +52,7 @@ test('price and private-data questions have a fixed public-information answer', 
   assert.doesNotMatch(fallbackAnswer('Vad kostar rum 20?', facts), /12000|12 000/);
   assert.match(fallbackAnswer('Vem hyr rum 20?', facts), /offentliga uppgifter/);
   assert.match(fallbackAnswer('Är rum 20 ledigt?', facts), /Rum 20: 10 kvm/);
-  assert.match(fallbackAnswer('Kan vi hyra rum 23?', { rooms: [{ id: 23, area: 20, available: true, date: null }], checkedAt: facts.checkedAt }), /konferensrum och hyrs inte ut som kontorsrum.*per timme/);
+  assert.match(fallbackAnswer('Kan vi hyra rum 23?', { rooms: [{ id: 23, area: 20, available: true, date: null }], checkedAt: facts.checkedAt }), /konferensrum och hyrs ut per timme, 500 kr\/h exkl\. moms/);
   assert.doesNotMatch(fallbackAnswer('Är rum 1 ledigt?', { rooms: [], checkedAt: null }), /Rum 1.*ledigt/);
 });
 
