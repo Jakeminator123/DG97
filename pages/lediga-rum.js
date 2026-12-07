@@ -4,6 +4,7 @@ import GuideHero from '../components/GuideHero';
 import OfficialCTA from '../components/OfficialCTA';
 import FloorPlan from '../components/FloorPlan';
 import LocationMap from '../components/LocationMap';
+import Dg97Links from '../components/Dg97Links';
 import { DG97_VACANCY_URL, LEDIGA_RUM_REVALIDATE_SECONDS } from '../config/site';
 import { formatSek, loadLedigaRumSnapshot, toPublicSnapshot, withExclVat } from '../lib/lediga-rum';
 
@@ -114,23 +115,13 @@ export default function LedigaRum({ snapshot }) {
             </p>
           </aside>
 
-          <aside className="rounded-2xl border border-primary-100 bg-white p-6 md:p-8 mb-10">
-            <h2 className="heading-2 mb-4">Behöver du bara en adress eller ett mötesrum?</h2>
-            <ul className="list-disc pl-6 space-y-2 text-neutral-700">
-              <li>
-                <a href="https://www.dg97.se/foretagsadress-stockholm/" className="text-primary-700 underline underline-offset-4">
-                  Företagsadress i Stockholm på Drottninggatan 97
-                </a>{' '}
-                med posthantering: 500 kr/mån exkl. moms.
-              </li>
-              <li>
-                <a href="https://www.dg97.se/konferensrum-vasastan/" className="text-primary-700 underline underline-offset-4">
-                  Konferensrum i Vasastan
-                </a>{' '}
-                per timme: 500 kr/timme exkl. moms.
-              </li>
-            </ul>
-          </aside>
+          <Dg97Links
+            className="mb-10"
+            heading="Behöver du bara en adress eller ett mötesrum?"
+            intro="Alla behöver inte ett eget rum. Här är de tre sätten att använda DG97 – detaljer och bokning finns på dg97.se."
+            campaign="lediga-rum"
+            showPrices
+          />
 
           <p className="text-neutral-600 text-sm mb-10">
             {snapshot.updatedLabel}. Översikten kan ändras när ett rum hyrs ut.

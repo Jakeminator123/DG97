@@ -18,12 +18,16 @@ const draftSlug = 'hur-martin-som-ar-utvecklare-och-startat-ett-foretagapp-for-p
 const initialSlugs = JSON.parse(fs.readFileSync('data/editorial-schedule.json', 'utf8')).initialBatch.slugs;
 const require = createRequire(import.meta.url);
 const { getRelatedPosts } = require('../lib/posts');
+const { topicForPost, DG97_SERVICES } = require('../lib/dg97-links');
 const { PRICE_ALLOWED_PATHS, DG97_BUSINESS, DEFAULT_OG_IMAGE } = require('../config/site');
 const priceAllowed = path => PRICE_ALLOWED_PATHS.includes(path);
 function checkGuide(html, path) {
   assert.match(html, /DG97 Kontorshotell/, `${path} hotel identity`);
   assert.match(html, /href="https:\/\/www\.dg97\.se(?:\/|"|\?)/, `${path} main-site link`);
   assert.match(html, /href="https:\/\/sajtmaskin\.se\/"/, `${path} site credit`);
+  assert.match(html, /data-dg97-links="footer"/, `${path} footer links to dg97.se services`);
+  const untagged = [...html.matchAll(/href="(https:\/\/(?:www\.)?dg97\.se[^"]*)"/g)].map(match => match[1]).filter(href => !href.includes('utm_source=dg97.org'));
+  assert.deepEqual(untagged, [], `${path} every dg97.se link carries UTM`);
   assert.match(html, /Drottninggatan 97/, `${path} NAP street`);
   assert.match(html, /070-886 22 79/, `${path} NAP phone`);
   assert.match(html, /tel:\+46708862279/, `${path} official tel link`);
@@ -74,7 +78,7 @@ try {
       assert.doesNotMatch(html, /01_kollage|kollage_oversikt/i, 'gallery excludes AI collage');
     }
     if (path === '/kontakt') {
-      assert.match(html, /href="https:\/\/www\.dg97\.se\/kontakt\/"/);
+      assert.match(html, /href="https:\/\/www\.dg97\.se\/kontakt\/\?utm_source=dg97\.org&amp;utm_medium=referral&amp;utm_campaign=kontakt/);
       assert.match(html, /<form\b/, 'Lead form is available');
       assert.match(html, /070-886 22 79/, 'official phone is listed');
       assert.match(html, /name="company"/, 'form collects company');
@@ -105,7 +109,8 @@ try {
       assert.match(html, /data-plan-overview="true"/, 'plan uses the simplified vector overview');
       assert.match(html, /aria-label="Zooma in"/, 'floor plan supports zoom');
       assert.match(html, /Information om valt rum/, 'floor plan has a persistent selection panel');
-      assert.match(html, /från 30 nov|ledigt från 30 november/);
+      // Datumberoende: efter 30 nov visas rummet som "ledigt nu".
+      assert.match(html, /från 30 nov|ledigt från 30 november|ledigt nu/);
       const planSvg = html.match(/<svg\b[^>]*aria-labelledby="dg97-plan-title[^"]*"[\s\S]*?<\/svg>/);
       assert.ok(planSvg, 'floor plan svg is present');
       assert.doesNotMatch(planSvg[0], /\d[\d\s.,]*\s*kr/, 'floor plan has no prices');
@@ -154,6 +159,9 @@ try {
     assert.match(html, /<figure/, `${post.slug} visible article image`);
     assert.match(html, /Läs vidare på samma tema/, `${post.slug} related guides`);
     assert.match(html, /utm_source=dg97\.org/, `${post.slug} attributable main-site links`);
+    const topic = topicForPost(post);
+    assert.match(html, new RegExp(`data-dg97-topic="${topic}"`), `${post.slug} topic box (${topic})`);
+    assert.ok(html.includes(`href="${DG97_SERVICES[topic].href}?utm_source=dg97.org&amp;utm_medium=referral&amp;utm_campaign=artikel-${post.slug}`), `${post.slug} topic link`);
     for (const related of getRelatedPosts(post.slug)) {
       assert.ok(html.includes(`/blogg/${related.slug}`), `${post.slug} links to ${related.slug}`);
     }

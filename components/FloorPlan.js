@@ -31,8 +31,8 @@ export default function FloorPlan({ plan, vacantRooms = [] }) {
   const descriptionId = `dg97-plan-desc-${instanceId}`;
   const hatchId = `dg97-plan-unavailable-${instanceId}`;
   const contact = new URL(isConference
-    ? referralUrl(DG97_SERVICES.konferens.href, 'planritning', 'rum-23')
-    : referralUrl(DG97_CONTACT_URL, 'planritning'));
+    ? referralUrl(DG97_SERVICES.konferens.href, 'lediga-rum', 'planritning-rum-23')
+    : referralUrl(DG97_CONTACT_URL, 'lediga-rum', 'planritning'));
   if (selected && ['office', 'vacant'].includes(selectedCategory)) contact.searchParams.set('rum', String(selectedId));
   const conferenceUrl = referralUrl(DG97_SERVICES.konferens.href, 'lediga-rum', 'planritning-legend');
 
