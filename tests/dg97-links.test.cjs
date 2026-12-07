@@ -85,6 +85,6 @@ test('servicesFor puts the primary service first and links to the agreed dg97.se
 test('service prices match the agreed facts and always say exkl. moms', () => {
   assert.equal(DG97_SERVICES.kontor.price, '1 200 kr/kvm/mån exkl. moms');
   assert.match(DG97_SERVICES.adress.price, /^500 kr\/mån exkl\. moms/);
-  assert.match(DG97_SERVICES.adress.price, /posthantering 895 kr\/mån exkl\. moms$/);
+  assert.match(DG97_SERVICES.adress.price, /posthantering 895 kr\/mån exkl\. moms för adresskunder$/);
   assert.equal(DG97_SERVICES.konferens.price, '500 kr/h exkl. moms');
 });

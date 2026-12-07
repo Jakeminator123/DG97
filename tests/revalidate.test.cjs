@@ -25,7 +25,7 @@ test('valid secret revalidates exactly /lediga-rum', async () => {
 });
 
 test('missing or short secret disables the route without touching the page', async () => {
-  for (const secret of [undefined, '', 'too-short']) {
+  for (const secret of [undefined, '', 'short']) {
     const response = res();
     await handleRevalidate(req(), response, { secret });
     assert.equal(response.code, 503);
@@ -33,6 +33,19 @@ test('missing or short secret disables the route without touching the page', asy
   }
 });
 
+test('short secret with exclamation marks works via Authorization: Bearer header', async () => {
+  // Jakobs valda REVALIDATE_SECRET är 11 tecken och innehåller "!". Headern skickas rå
+  // (inte i query-strängen), så "!" behöver ingen URL-kodning.
+  const SHORT = ['Ab', '!!', 'cdefghi'].join('');
+  assert.equal(SHORT.length, 11);
+  const ok = res();
+  await handleRevalidate(req('POST', `Bearer ${SHORT}`), ok, { secret: SHORT, now: () => new Date('2026-12-07T12:00:00Z') });
+  assert.equal(ok.code, 200);
+  assert.deepEqual(ok.revalidated, ['/lediga-rum']);
+  const bad = res();
+  await handleRevalidate(req('POST', 'Bearer Ab!!cdefghj'), bad, { secret: SHORT });
+  assert.equal(bad.code, 401);
+});
 test('wrong secret, missing header and query-string secrets are rejected', async () => {
   for (const request of [req('POST', 'Bearer wrong'), req('POST', null), { method: 'POST', headers: {}, query: { secret: SECRET } }]) {
     const response = res();

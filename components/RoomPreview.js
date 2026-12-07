@@ -30,7 +30,7 @@ export default function RoomPreview({ room, category, vacancy, contactUrl, onClo
       }}
       className="m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto rounded-3xl border border-white/60 bg-white p-0 text-primary-950 shadow-2xl backdrop:bg-primary-950/60 backdrop:backdrop-blur-sm">
       <div className="flex items-center justify-between gap-4 px-6 py-5">
-        <div><p className="mb-1 text-xs font-semibold uppercase tracking-[0.16em] text-primary-600">En inblick i DG97</p><h3 id="dg97-room-preview-title" className="text-2xl font-bold tracking-tight">{conference ? 'Konferensrummet' : `Kontorsrum ${room.rum}`}</h3></div>
+        <div><p className="mb-1 text-xs font-semibold uppercase tracking-[0.16em] text-primary-600">En inblick i DG97</p><h3 id="dg97-room-preview-title" className="text-2xl font-bold tracking-tight">{conference ? 'Konferensrum' : `Kontorsrum ${room.rum}`}</h3></div>
         <button type="button" onClick={closeDialog} aria-label="Stäng rumsbilder" className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-primary-50 text-2xl text-primary-800 hover:bg-primary-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600">×</button>
       </div>
       <div className="relative bg-[#edf1f5]">
@@ -43,9 +43,9 @@ export default function RoomPreview({ room, category, vacancy, contactUrl, onClo
         </div>}
       </div>
       <div className="p-6 sm:p-7">
-        <p id="dg97-room-preview-caption" className="mb-5 text-sm leading-relaxed text-neutral-600">{conference ? 'Miljöbild från receptionen på DG97. Rum 23 är konferensrum och hyrs ut per timme, 500 kr/h exkl. moms.' : 'Riktiga kontorsbilder från DG97, som exempel på miljön. Bilderna är inte kopplade till det valda rumsnumret. Se just ert rum vid en visning.'}</p>
+        <p id="dg97-room-preview-caption" className="mb-5 text-sm leading-relaxed text-neutral-600">{conference ? 'Miljöbild från receptionen på DG97. Rum 23 är ett av DG97:s två konferensrum och hyrs ut per timme, 500 kr/h exkl. moms.' : 'Riktiga kontorsbilder från DG97, som exempel på miljön. Bilderna är inte kopplade till det valda rumsnumret. Se just ert rum vid en visning.'}</p>
         {vacancy && !conference ? <div className="mb-5 rounded-xl border border-[#dce8df] bg-[#f7fbf8] p-4"><p className="font-semibold text-[#24634b]">{vacancy.sizeLabel} · {vacancy.availabilityLabel}</p><p className="mt-1 text-sm text-neutral-600">{vacancy.monthlyLabel}</p></div> : !conference && <p className="mb-5 rounded-xl bg-primary-50 p-4 text-sm text-primary-800">Kontorsrum som kan hyras, men som inte är publicerat som ledigt. Fråga DG97 om aktuell tillgänglighet.</p>}
-        <a href={contactUrl} className="flex items-center justify-center rounded-xl bg-primary-700 px-5 py-3 text-sm font-semibold text-white hover:bg-primary-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-600">{conference ? 'Boka konferensrummet på dg97.se' : 'Fråga om visning hos DG97'} <span aria-hidden="true" className="ml-2">↗</span></a>
+        <a href={contactUrl} className="flex items-center justify-center rounded-xl bg-primary-700 px-5 py-3 text-sm font-semibold text-white hover:bg-primary-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary-600">{conference ? 'Boka konferensrum på dg97.se' : 'Fråga om visning hos DG97'} <span aria-hidden="true" className="ml-2">↗</span></a>
       </div>
     </dialog>
   );

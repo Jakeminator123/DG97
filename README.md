@@ -31,7 +31,7 @@ dg97.org/lediga-rum
   en besökare därför se en flera timmar gammal sida. Därför finns även en aktiv timuppdatering:
   `.github/workflows/revalidate-lediga-rum.yml` gör varje timme (minut 7) `POST /api/revalidate-lediga-rum`
   med `Authorization: Bearer $REVALIDATE_SECRET`, som kör `res.revalidate('/lediga-rum')`.
-  - Vercel → `dg-97` → Settings → Environment Variables: `REVALIDATE_SECRET` (Production, minst 32 tecken).
+  - Vercel → `dg-97` → Settings → Environment Variables: `REVALIDATE_SECRET` (Production, minst 8 tecken).
   - GitHub → repo → Settings → Secrets and variables → Actions: secret `REVALIDATE_SECRET` med samma värde.
   - Utan hemligheten svarar routen 503 och workflowet hoppar över – sajten fungerar som förut.
   - Testa manuellt: GitHub → Actions → "Uppdatera /lediga-rum varje timme" → Run workflow.
