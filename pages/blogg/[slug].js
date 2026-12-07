@@ -1,9 +1,10 @@
 import Layout from '../../components/Layout';
-import OfficialCTA from '../../components/OfficialCTA';
+import Dg97Links from '../../components/Dg97Links';
 import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
 import { renderMarkdown } from '../../lib/blog-markdown';
+import { tagDg97LinksInHtml, topicForPost, referralUrl } from '../../lib/dg97-links';
 import Link from 'next/link';
 import Image from 'next/image';
 import BlogCard from '../../components/BlogCard';
@@ -13,6 +14,7 @@ export default function BlogPost({ post, relatedPosts }) {
     { name: 'Start', path: '/' }, { name: 'Guider', path: '/blogg' },
     { name: post.title, path: `/blogg/${post.slug}` },
   ];
+  const campaign = `artikel-${post.slug}`;
   return (
     <Layout title={post.title} description={post.excerpt} path={`/blogg/${post.slug}`}
       image={post.image} type="article" article={post} breadcrumbs={breadcrumbs}>
@@ -36,10 +38,10 @@ export default function BlogPost({ post, relatedPosts }) {
           {post.sources.length > 0 && <aside className="mt-10 border-t border-primary-100 pt-6" aria-label="Källor och vidare läsning">
             <h2 className="text-xl font-semibold text-primary-950 mb-3">Källor och vidare läsning</h2>
             <ul className="space-y-2 text-primary-700">
-              {post.sources.map(source => <li key={source}><a href={source} className="underline underline-offset-4 break-words">{source.replace(/^https:\/\//, '')}</a></li>)}
+              {post.sources.map(source => <li key={source}><a href={referralUrl(source, campaign, 'kallor')} className="underline underline-offset-4 break-words">{source.replace(/^https:\/\//, '')}</a></li>)}
             </ul>
           </aside>}
-          <div className="mt-12"><OfficialCTA title="Vill du undersöka DG97?" /></div>
+          <Dg97Links variant="article" primary={post.topic} campaign={campaign} className="mt-12" />
         </div>
       </article>
       {relatedPosts.length > 0 && <section className="section-container pt-0" aria-labelledby="related-guides">
@@ -68,7 +70,13 @@ export async function getStaticProps({ params }) {
         image: data.featuredImage || null, imageAlt: data.featuredImageAlt || data.title,
         sources: Array.isArray(data.sources) ? [...new Set(data.sources)].filter(source =>
           typeof source === 'string' && /^https:\/\//.test(source)) : [],
-        content: renderMarkdown(content),
+        // Ämnesstyrd länkruta: företagsadress, konferensrum eller kontorshotell på dg97.se.
+        topic: topicForPost({
+          slug: params.slug, title: data.title,
+          tags: Array.isArray(data.tags) ? data.tags.filter(tag => typeof tag === 'string') : [],
+          dg97Topic: typeof data.dg97Topic === 'string' ? data.dg97Topic : null,
+        }),
+        content: tagDg97LinksInHtml(renderMarkdown(content), `artikel-${params.slug}`),
       } },
     };
   } catch (error) {

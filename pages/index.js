@@ -5,13 +5,14 @@ import OfficialCTA from '../components/OfficialCTA';
 import HeroMedia from '../components/HeroMedia';
 import LeadForm from '../components/LeadForm';
 import BlogCard from '../components/BlogCard';
+import Dg97Links from '../components/Dg97Links';
 import { DG97_CONTACT_URL, DG97_BUSINESS, referralUrl } from '../config/site';
 
 const included = [
   ['Kaffe, frukt och läsk', 'Alltid tillgängligt i de gemensamma ytorna.'],
   ['Frukost och AW', 'Gemensam frukost minst en gång i veckan och after work ungefär en gång i månaden.'],
   ['Reception och lounge', 'En bemannad vardag och ytor att slå sig ner i.'],
-  ['Konferensrum', 'Två rum på 16 och 20 kvm, utrustade för digitala möten. Ett visst antal timmar ingår.'],
+  ['Konferensrum', 'Två rum på 16 och 20 kvm, utrustade för digitala möten. Gratis för kontorshyresgäster.'],
   ['Telefonbås', 'Två bås för ostörda samtal.'],
   ['Copy och print', 'Utskrifter och kopiering på plats.'],
   ['Post och företagsadress', 'Posthantering och möjlighet till virtuell adress.'],
@@ -48,7 +49,7 @@ export default function Home({ featured }) {
             Flexibla avtal, allt ni behöver i huset – och fem minuters promenad från Odenplan.
           </p>
           <div className="flex flex-wrap gap-3">
-            <a href={referralUrl(DG97_CONTACT_URL, 'hero')} className="inline-flex items-center justify-center px-6 py-3 bg-white text-primary-800 font-semibold rounded-xl hover:bg-[#F7F4EC]">
+            <a href={referralUrl(DG97_CONTACT_URL, 'startsida', 'hero')} className="inline-flex items-center justify-center px-6 py-3 bg-white text-primary-800 font-semibold rounded-xl hover:bg-[#F7F4EC]">
               Boka visning på dg97.se
             </a>
             <Link href="/lediga-rum" className="inline-flex items-center justify-center px-6 py-3 border border-white/50 text-white font-semibold rounded-xl hover:bg-white/10">
@@ -112,6 +113,14 @@ export default function Home({ featured }) {
             <Link href="/lediga-rum" className="btn-primary">Se plan och lediga rum</Link>
           </div>
         </div>
+      </section>
+
+      <section className="section-container pt-0">
+        <Dg97Links
+          heading="Rum, adress eller ett mötesrum för dagen"
+          intro="DG97 är inte bara kontorsrum. Välj det som passar er just nu – mer info, priser och bokning finns på dg97.se."
+          campaign="startsida"
+        />
       </section>
 
       <section className="section-container bg-white">

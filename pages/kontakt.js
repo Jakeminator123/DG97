@@ -4,7 +4,7 @@ import OfficialCTA from '../components/OfficialCTA';
 import NapBlock from '../components/NapBlock';
 import LocationMap from '../components/LocationMap';
 import LeadForm from '../components/LeadForm';
-import { DG97_CONTACT_URL } from '../config/site';
+import { DG97_CONTACT_URL, referralUrl } from '../config/site';
 
 export default function Kontakt() {
   return (
@@ -25,7 +25,7 @@ export default function Kontakt() {
           </div>
           <div>
             <h2 className="heading-2 mb-5">DG97 Kontorshotell</h2>
-            <NapBlock className="text-lg text-neutral-700 leading-relaxed space-y-1" />
+            <NapBlock className="text-lg text-neutral-700 leading-relaxed space-y-1" campaign="kontakt" />
             <ul className="list-disc pl-6 space-y-3 text-lg text-neutral-700 mt-8">
               <li>Hur många som behöver arbeta på kontoret samtidigt.</li>
               <li>Ungefär när ni vill flytta in.</li>
@@ -33,7 +33,7 @@ export default function Kontakt() {
             </ul>
             <p className="mt-6 text-neutral-700 leading-relaxed">
               Ni kan också använda formuläret på{' '}
-              <a className="underline underline-offset-4" href={DG97_CONTACT_URL}>www.dg97.se/kontakt/</a>.
+              <a className="underline underline-offset-4" href={referralUrl(DG97_CONTACT_URL, 'kontakt', 'textlank')}>www.dg97.se/kontakt/</a>.
             </p>
           </div>
         </div>

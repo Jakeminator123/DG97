@@ -4,6 +4,7 @@ import GuideHero from '../components/GuideHero';
 import OfficialCTA from '../components/OfficialCTA';
 import FloorPlan from '../components/FloorPlan';
 import LocationMap from '../components/LocationMap';
+import Dg97Links from '../components/Dg97Links';
 import { DG97_VACANCY_URL, LEDIGA_RUM_REVALIDATE_SECONDS } from '../config/site';
 import { formatSek, loadLedigaRumSnapshot, toPublicSnapshot, withExclVat } from '../lib/lediga-rum';
 
@@ -13,13 +14,13 @@ export default function LedigaRum({ snapshot }) {
   return (
     <Layout
       title={fromPrice
-        ? `Lediga kontorsrum i Vasastan hösten 2026 – från ${fromPrice}`
-        : 'Lediga kontorsrum hos DG97 hösten 2026'}
+        ? `Lediga kontorsrum i Vasastan – från ${fromPrice}`
+        : 'Lediga kontorsrum hos DG97 i Vasastan'}
       description="Publicerade lediga rum på DG97 vid Odenplan: storlek, datum och hur hyran räknas. Priser anges alltid exkl. moms. Bokning sker på dg97.se."
       path="/lediga-rum"
       breadcrumbs={[{ name: 'Hem', path: '/' }, { name: 'Lediga rum', path: '/lediga-rum' }]}
     >
-      <GuideHero title="Lediga kontorsrum hos DG97 hösten 2026">
+      <GuideHero title="Lediga kontorsrum hos DG97 i Vasastan">
         <p>
           En kort översikt så att du kan räkna på ytan innan du ber om visning.
           Själva bokningen sker på dg97.se.
@@ -113,6 +114,14 @@ export default function LedigaRum({ snapshot }) {
               </Link>.
             </p>
           </aside>
+
+          <Dg97Links
+            className="mb-10"
+            heading="Behöver du bara en adress eller ett mötesrum?"
+            intro="Alla behöver inte ett eget rum. Här är de tre sätten att använda DG97 – detaljer och bokning finns på dg97.se."
+            campaign="lediga-rum"
+            showPrices
+          />
 
           <p className="text-neutral-600 text-sm mb-10">
             {snapshot.updatedLabel}. Översikten kan ändras när ett rum hyrs ut.

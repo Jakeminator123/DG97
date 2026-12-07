@@ -27,6 +27,22 @@ dg97.org/lediga-rum
 - Sidan visar bara rader där `available=true` **och** `publish=true`.
 - Pris alltid `kr/mån exkl. moms`. Planritningen visar rum + kvm + ledig-status, aldrig pris.
 - `revalidate: 3600`. URL kan bytas med `LEDIGA_RUM_CSV_URL`.
+- ISR bygger bara om sidan när någon besöker den efter att timmen gått – med lite trafik kan
+  en besökare därför se en flera timmar gammal sida. Därför finns även en aktiv timuppdatering:
+  `.github/workflows/revalidate-lediga-rum.yml` gör varje timme (minut 7) `POST /api/revalidate-lediga-rum`
+  med `Authorization: Bearer $REVALIDATE_SECRET`, som kör `res.revalidate('/lediga-rum')`.
+  - Vercel → `dg-97` → Settings → Environment Variables: `REVALIDATE_SECRET` (Production, minst 8 tecken).
+  - GitHub → repo → Settings → Secrets and variables → Actions: secret `REVALIDATE_SECRET` med samma värde.
+  - Utan hemligheten svarar routen 503 och workflowet hoppar över – sajten fungerar som förut.
+  - Testa manuellt: GitHub → Actions → "Uppdatera /lediga-rum varje timme" → Run workflow.
+
+## Länkar till dg97.se
+
+Alla länkar till dg97.se går via `referralUrl()` i `lib/dg97-links.js` och får
+`utm_source=dg97.org&utm_medium=referral&utm_campaign=<sida-eller-komponent>` (ibland `utm_content`).
+`components/Dg97Links.js` är rutan med kontorshotell/företagsadress/konferensrum (startsida, sidfot,
+/lediga-rum och ämnesstyrt i slutet av varje artikel). Artikelns ämne väljs av `topicForPost()`;
+sätt `dg97Topic: adress|konferens|kontor` i frontmatter för att styra manuellt.
 
 ## Neon (förfrågningar)
 

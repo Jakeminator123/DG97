@@ -1,5 +1,5 @@
 import Head from 'next/head';
-import { GUIDE_URL, GUIDE_NAME, DG97_URL, DG97_BUSINESS, DEFAULT_OG_IMAGE, DEFAULT_OG_ALT } from '../config/site';
+import { GUIDE_URL, GUIDE_NAME, DG97_URL, DG97_BUSINESS, DEFAULT_OG_IMAGE, DEFAULT_OG_ALT, DG97_MAP_URL, DG97_GEO } from '../config/site';
 
 export default function SEO({
   title,
@@ -26,6 +26,8 @@ export default function SEO({
       addressLocality: DG97_BUSINESS.addressLocality,
       addressCountry: DG97_BUSINESS.addressCountry,
     },
+    hasMap: DG97_MAP_URL,
+    geo: { '@type': 'GeoCoordinates', latitude: DG97_GEO.latitude, longitude: DG97_GEO.longitude },
     sameAs: DG97_BUSINESS.sameAs,
     contactPoint: {
       '@type': 'ContactPoint',

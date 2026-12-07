@@ -1,0 +1,39 @@
+name: Uppdatera /lediga-rum varje timme
+
+# Vercel Hobby tillåter bara cron en gång per dygn, därför körs timanropet här.
+# Kräver GitHub-secret REVALIDATE_SECRET (samma värde som Vercel-miljövariabeln
+# REVALIDATE_SECRET). Utan secret hoppar jobbet över utan fel, och sidan
+# uppdateras som tidigare via ISR (revalidate: 3600) när någon besöker den.
+# Obs: schemalagda workflows körs bara från standardgrenen (main), alltså först efter merge.
+
+on:
+  schedule:
+    - cron: '7 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: revalidate-lediga-rum
+  cancel-in-progress: true
+
+jobs:
+  revalidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Revalidera /lediga-rum på dg97.org
+        env:
+          REVALIDATE_SECRET: ${{ secrets.REVALIDATE_SECRET }}
+          SITE_URL: ${{ vars.DG97_ORG_URL || 'https://www.dg97.org' }}
+        run: |
+          if [ -z "$REVALIDATE_SECRET" ]; then
+            echo "::notice::REVALIDATE_SECRET saknas – hoppar över. /lediga-rum uppdateras fortfarande via ISR vid besök."
+            exit 0
+          fi
+          curl --fail-with-body --silent --show-error --max-time 60 \
+            --retry 2 --retry-delay 30 \
+            -X POST \
+            -H "Authorization: Bearer $REVALIDATE_SECRET" \
+            "$SITE_URL/api/revalidate-lediga-rum"
+          echo

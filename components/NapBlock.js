@@ -1,6 +1,6 @@
-import { DG97_URL, DG97_BUSINESS } from '../config/site';
+import { DG97_URL, DG97_BUSINESS, referralUrl } from '../config/site';
 
-export default function NapBlock({ className = '', showSocial = true }) {
+export default function NapBlock({ className = '', showSocial = true, campaign = 'nap' }) {
   return (
     <address className={`not-italic ${className}`}>
       <p className="font-semibold">{DG97_BUSINESS.name}</p>
@@ -18,7 +18,7 @@ export default function NapBlock({ className = '', showSocial = true }) {
         </a>
       </p>
       <p className="mt-3">
-        <a href={DG97_URL} className="underline underline-offset-4">www.dg97.se</a>
+        <a href={referralUrl(`${DG97_URL}/`, campaign, 'nap')} className="underline underline-offset-4">www.dg97.se</a>
       </p>
       {showSocial ? (
         <p className="mt-3 flex flex-wrap gap-x-4 gap-y-2">

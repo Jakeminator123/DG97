@@ -1,12 +1,13 @@
 import Link from 'next/link';
 import { DG97_CONTACT_URL, referralUrl } from '../config/site';
 import NapBlock from './NapBlock';
+import Dg97Links from './Dg97Links';
 
 export default function Footer() {
   return (
     <footer className="bg-primary-950 text-white">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        <div className="grid md:grid-cols-3 gap-10">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
           <div>
             <h2 className="text-xl font-display font-bold mb-4">DG97 Kontorshotell</h2>
             <p className="text-blue-100 leading-relaxed">
@@ -23,10 +24,11 @@ export default function Footer() {
             <Link href="/om-oss" className="block hover:underline">Om sajten</Link>
             <Link href="/medlemmar" className="block hover:underline">Medlemsinloggning</Link>
           </nav>
+          <Dg97Links variant="footer" campaign="footer" />
           <div>
             <h2 className="font-semibold mb-4">Kontorshotellet</h2>
-            <NapBlock className="text-blue-100 leading-relaxed space-y-1" />
-            <a href={referralUrl(DG97_CONTACT_URL, 'footer')} className="inline-block mt-4 hover:underline">Kontakta DG97 på dg97.se</a>
+            <NapBlock className="text-blue-100 leading-relaxed space-y-1" campaign="footer" />
+            <a href={referralUrl(DG97_CONTACT_URL, 'footer', 'kontakt')} className="inline-block mt-4 hover:underline">Kontakta DG97 på dg97.se</a>
           </div>
         </div>
         <div className="mt-10 pt-6 border-t border-white/20 text-sm text-blue-200 flex flex-wrap items-center justify-between gap-3">

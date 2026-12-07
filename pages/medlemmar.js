@@ -3,7 +3,9 @@ import { useRouter } from 'next/router';
 import Link from 'next/link';
 import Layout from '../components/Layout';
 import { getMemberSession } from '../lib/member-auth';
-import { DG97_CONTACT_URL } from '../config/site';
+import { DG97_CONTACT_URL, referralUrl } from '../config/site';
+
+const CONTACT_URL = referralUrl(DG97_CONTACT_URL, 'medlemmar', 'kontakt');
 
 const ERROR_MESSAGES = {
   INVALID_EMAIL_OR_PASSWORD: 'E-postadressen eller lösenordet stämmer inte. Försök igen.',
@@ -105,13 +107,13 @@ export default function MedlemmarPage({ configured, initialEmail = '', needsVeri
             <p className="text-sm uppercase tracking-widest text-primary-700 font-semibold mb-5">Ditt DG97-konto</p>
             <h1 className="text-4xl md:text-5xl font-semibold text-gray-900 leading-tight mb-6">En egen plats,<br />även här.</h1>
             <p className="text-lg text-gray-600 leading-relaxed max-w-md">Här skapar du ett eget konto för dg97.org och hittar din kontosida och vägar vidare till kontoret.</p>
-            <div className="mt-8 rounded-2xl border border-gray-200 bg-white/70 p-6 text-sm text-gray-600 leading-relaxed max-w-md"><p>Kontot är separat från dg97.se. Ett registrerat konto bekräftar din e-postadress och innebär inte att du är hyresgäst eller har en bokning.</p><a href={DG97_CONTACT_URL} className="inline-block mt-4 font-semibold text-primary-700 underline underline-offset-4">Frågor om kontor eller avtal? Kontakta DG97</a></div>
+            <div className="mt-8 rounded-2xl border border-gray-200 bg-white/70 p-6 text-sm text-gray-600 leading-relaxed max-w-md"><p>Kontot är separat från dg97.se. Ett registrerat konto bekräftar din e-postadress och innebär inte att du är hyresgäst eller har en bokning.</p><a href={CONTACT_URL} className="inline-block mt-4 font-semibold text-primary-700 underline underline-offset-4">Frågor om kontor eller avtal? Kontakta DG97</a></div>
             <Link href="/lediga-rum" className="inline-block mt-6 text-sm font-semibold text-primary-700 hover:underline">Se lediga rum →</Link>
           </div>
           <div className="rounded-3xl border border-gray-200 bg-white p-6 sm:p-9 shadow-sm">
             <h2 className="text-2xl font-semibold text-gray-900 mb-2">{MODE_TITLES[mode]}</h2>
             <p className="text-sm text-gray-600 mb-7">{mode === 'signin' ? 'Logga in med e-post och lösenord.' : mode === 'register' ? 'Använd din egen e-postadress. Vi skickar en kod för att bekräfta den.' : mode === 'verify' ? 'Ange den sexsiffriga koden från ditt mejl.' : mode === 'forgot' ? 'Vi skickar en engångskod till kontots e-postadress.' : 'Koden och det nya lösenordet återställer ditt konto.'}</p>
-            {!configured ? <p role="status" className="rounded-xl bg-gray-50 p-4 text-gray-700">Inloggningen är inte tillgänglig just nu. För frågor om kontoret kan du <a href={DG97_CONTACT_URL} className="underline">kontakta DG97</a>.</p> : <form onSubmit={submit} className="space-y-5">
+            {!configured ? <p role="status" className="rounded-xl bg-gray-50 p-4 text-gray-700">Inloggningen är inte tillgänglig just nu. För frågor om kontoret kan du <a href={CONTACT_URL} className="underline">kontakta DG97</a>.</p> : <form onSubmit={submit} className="space-y-5">
               {mode === 'register' && <div><label htmlFor="member-name" className="block text-sm font-medium text-gray-800 mb-2">Ditt namn</label><input id="member-name" name="name" autoComplete="name" value={name} onChange={(event) => setName(event.target.value)} minLength={2} maxLength={80} required disabled={busy} className={inputClass} /></div>}
               <div><label htmlFor="member-email" className="block text-sm font-medium text-gray-800 mb-2">E-postadress</label><input id="member-email" name="email" type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} maxLength={254} required disabled={busy} className={inputClass} /></div>
               {needsCode && <div><label htmlFor="member-code" className="block text-sm font-medium text-gray-800 mb-2">Kod från mejlet</label><input id="member-code" name="otp" inputMode="numeric" pattern="[0-9]{6}" autoComplete="one-time-code" value={otp} onChange={(event) => setOtp(event.target.value.replace(/\D/g, '').slice(0, 6))} minLength={6} maxLength={6} required disabled={busy} className={`${inputClass} tracking-widest`} /></div>}
