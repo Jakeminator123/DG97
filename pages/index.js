@@ -12,7 +12,7 @@ const included = [
   ['Kaffe, frukt och läsk', 'Alltid tillgängligt i de gemensamma ytorna.'],
   ['Frukost och AW', 'Gemensam frukost minst en gång i veckan och after work ungefär en gång i månaden.'],
   ['Reception och lounge', 'En bemannad vardag och ytor att slå sig ner i.'],
-  ['Konferensrum', 'Två rum på 16 och 20 kvm, utrustade för digitala möten. Ett visst antal timmar ingår.'],
+  ['Konferensrum', 'Två rum på 16 och 20 kvm, utrustade för digitala möten. Gratis för kontorshyresgäster.'],
   ['Telefonbås', 'Två bås för ostörda samtal.'],
   ['Copy och print', 'Utskrifter och kopiering på plats.'],
   ['Post och företagsadress', 'Posthantering och möjlighet till virtuell adress.'],

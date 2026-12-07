@@ -100,7 +100,7 @@ try {
       assert.match(html, /data-room-id="1" data-available="false"/);
       assert.match(html, /data-room-id="20" data-available="true"/, 'room 20 is placed on the plan');
       assert.match(html, /data-room-id="23" data-available="false"[^>]*data-room-category="conference"[^>]*data-room-type="konferensrum"/, 'room 23 is always a conference room, never an office vacancy');
-      assert.match(html, /Rum 23 · konferensrum – 500 kr\/h exkl\. moms/, 'room 23 shows the hourly conference price');
+      assert.match(html, /Rum 23 · konferensrum – gratis för kontorshyresgäster/, 'room 23 shows the hourly conference price');
       assert.doesNotMatch(html, /hyrs inte ut/i, 'no contradictory "hyrs inte ut" text anywhere on the page');
       assert.match(html, /href="https:\/\/www\.dg97\.se\/konferensrum-vasastan\/\?utm_source=dg97\.org/, 'conference room links to dg97.se');
       assert.match(html, /Kontorsrum · kan hyras/, 'rentable offices are distinguished from current vacancies');

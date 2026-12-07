@@ -20,9 +20,9 @@ test('FAQ uses only agreed facts and states exkl. moms for every price', () => {
 test('FAQ answers lead with the answer and match the agreed prices', () => {
   const byQuestion = Object.fromEntries(LEDIGA_RUM_FAQ.map(item => [item.question, item.answer]));
   assert.match(byQuestion['Vad kostar ett kontorsrum hos DG97?'], /^1 200 kr\/kvm\/mån exkl\. moms\./);
-  assert.match(byQuestion['Vad kostar konferensrummen?'], /^500 kr\/h exkl\. moms\./);
+  assert.match(byQuestion['Vad kostar konferensrummen?'], /^För kontorshyresgäster är konferensrummen gratis – allt ingår\. Externa kunder betalar 500 kr\/h exkl\. moms\./);
   assert.match(byQuestion['Kan jag ha bara en företagsadress hos DG97?'], /^Ja, .*500 kr\/mån exkl\. moms.*895 kr\/mån exkl\. moms/);
-  assert.match(byQuestion['Hur många kontorsrum finns det på DG97?'], /^22 kontorsrum, rum 1–22\. Rum 23 är konferensrum/);
+  assert.match(byQuestion['Hur många kontorsrum finns det på DG97?'], /^22 kontorsrum, rum 1–22\. Rum 23 är ett av DG97:s två konferensrum, och de är gratis för kontorshyresgäster/);
   for (const item of LEDIGA_RUM_FAQ) {
     if (item.link) assert.ok(DG97_SERVICES[item.link.service], item.question);
   }

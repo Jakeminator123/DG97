@@ -21,7 +21,7 @@ const ARTICLE_COPY = {
   konferens: {
     eyebrow: 'Ett rum för mötet',
     heading: 'Boka konferensrum i Vasastan per timme',
-    text: 'DG97:s konferensrum går att boka per timme, även för dig som inte sitter i huset. Bra för kundmöten, intervjuer och workshops. Se hur bokningen går till på dg97.se.',
+    text: 'DG97 har två konferensrum på 16 och 20 kvm. För kontorshyresgäster är de gratis – allt ingår. Externa kunder kan boka per timme för kundmöten, intervjuer och workshops. Se hur bokningen går till på dg97.se.',
   },
 };
 
