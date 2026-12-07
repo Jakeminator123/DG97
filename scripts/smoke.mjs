@@ -7,7 +7,7 @@ import { createRequire } from 'node:module';
 const port = 3107;
 const base = `http://127.0.0.1:${port}`;
 const server = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '-H', '127.0.0.1', '-p', String(port)], {
-  env: { ...process.env, NODE_ENV: 'production', VERCEL: '1', ADMIN_USERNAME: 'smoke-admin', ADMIN_PASSWORD: 'smoke-password', ADMIN_SESSION_SECRET: 'smoke-only-secret-at-least-32-characters', GITHUB_TOKEN: '', OPENAI_API_KEY: '' },
+  env: { ...process.env, NODE_ENV: 'production', VERCEL: '1', ADMIN_USERNAME: 'smoke-admin', ADMIN_PASSWORD: 'smoke-password', ADMIN_SESSION_SECRET: 'smoke-only-secret-at-least-32-characters', GITHUB_TOKEN: '', OPENAI_API_KEY: '', REVALIDATE_SECRET: '' },
   stdio: ['ignore', 'pipe', 'pipe'],
 });
 let output = '';
@@ -179,6 +179,8 @@ try {
   assert.equal((await fetch(`${base}/blogg/this-post-does-not-exist`)).status, 404);
   assert.equal((await fetch(`${base}/api/posts`, post({}))).status, 405);
   assert.equal((await fetch(`${base}/api/contact`, post({}))).status, 503);
+  assert.equal((await fetch(`${base}/api/revalidate-lediga-rum`, post({}))).status, 503, 'revalidate route is off without REVALIDATE_SECRET');
+  assert.equal((await fetch(`${base}/api/revalidate-lediga-rum`)).status, 405);
   assert.equal((await fetch(`${base}/api/newsletter/subscribe`, post({ email: 'test@example.org' }))).status, 503);
   assert.equal((await fetch(`${base}/api/posts/create`, post({}))).status, 401);
   const forged = `admin_token=${Buffer.from('smoke-admin:1').toString('base64')}`;
