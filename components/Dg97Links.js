@@ -16,7 +16,7 @@ const ARTICLE_COPY = {
   adress: {
     eyebrow: 'Bara adressen?',
     heading: 'En företagsadress på Drottninggatan 97',
-    text: 'Behöver bolaget en adress i Stockholm men inget eget rum? Då räcker en företagsadress hos DG97, med posthantering om du vill. Allt om upplägget finns på dg97.se.',
+    text: 'Behöver bolaget en adress i Stockholm men inget eget rum? Då kan en företagsadress hos DG97 räcka. Posthantering finns också. Allt om upplägget finns på dg97.se.',
   },
   konferens: {
     eyebrow: 'Ett rum för mötet',
