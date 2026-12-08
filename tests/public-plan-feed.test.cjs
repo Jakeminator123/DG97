@@ -9,11 +9,12 @@ const csv = fs.readFileSync(path.join(__dirname, 'fixtures/tillganglighet-publik
 
 test('public endpoint excludes hidden room 1, internal fields, rents and conference room', () => {
   const rows = parseCsv(csv).map(row => ({ ...row, kund: 'PRIVATE', hyra_avtal: 'PRIVATE' }));
+  rows.push({ rum: '22', publish: 'true', available: 'true', kund: 'PRIVATE' });
   rows.push({ rum: '23', publish: 'true', available: 'true', kund: 'PRIVATE' });
   const rooms = publicRooms(rows);
-  assert.equal(rooms.length, 21);
-  assert.ok(!rooms.some(room => room.id === 1 || room.id === 23));
-  assert.deepEqual(rooms.filter(room => room.available).map(room => room.id), [11, 20, 22]);
+  assert.equal(rooms.length, 20);
+  assert.ok(!rooms.some(room => room.id === 1 || room.id === 22 || room.id === 23));
+  assert.deepEqual(rooms.filter(room => room.available).map(room => room.id), [10, 19, 21]);
   assert.ok(!JSON.stringify(rooms).includes('PRIVATE'));
   assert.ok(!JSON.stringify(rooms).includes('14400'));
   assert.ok(rooms.every(room => Object.keys(room).join(',') === 'id,area,available,date'));
@@ -21,12 +22,12 @@ test('public endpoint excludes hidden room 1, internal fields, rents and confere
 
 test('removing publication or availability removes information on the next read', () => {
   const rows = parseCsv(csv);
-  rows.find(row => row.rum === '22').publish = 'false';
-  rows.find(row => row.rum === '20').available = 'false';
+  rows.find(row => row.rum === '21').publish = 'false';
+  rows.find(row => row.rum === '19').available = 'false';
   const rooms = publicRooms(rows);
-  assert.ok(!rooms.some(room => room.id === 22));
-  assert.equal(rooms.find(room => room.id === 20).date, null);
-  assert.equal(rooms.find(room => room.id === 20).available, false);
+  assert.ok(!rooms.some(room => room.id === 21));
+  assert.equal(rooms.find(room => room.id === 19).date, null);
+  assert.equal(rooms.find(room => room.id === 19).available, false);
 });
 
 test('malformed or ambiguous public rows are rejected instead of inventing availability', () => {
@@ -49,7 +50,7 @@ test('live response supports anonymous WordPress reads and carries a real retrie
   assert.equal(res.code, 200);
   assert.equal(res.headers['Access-Control-Allow-Origin'], '*');
   assert.equal(res.body.checkedAt, '2026-10-04T01:00:00.000Z');
-  assert.equal(res.body.rooms.length, 21);
+  assert.equal(res.body.rooms.length, 20);
 });
 
 test('feed failures never republish a stale hardcoded vacancy list or leak errors', async () => {

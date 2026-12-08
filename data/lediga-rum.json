@@ -1,5 +1,5 @@
 {
-  "updatedLabel": "Uppdaterad 3 oktober 2026",
+  "updatedLabel": "Uppdaterad 8 december 2026",
   "pricingModel": {
     "pricePerSqm": 1200,
     "pricePerSqmOver24": 1150,
@@ -11,22 +11,16 @@
   },
   "rooms": [
     {
-      "id": 20,
-      "sizeSqm": 10,
-      "availableFrom": "2026-11-01",
-      "monthlyPrice": 12000
+      "id": 8,
+      "sizeSqm": 25,
+      "availableFrom": "2027-02-01",
+      "monthlyPrice": 28750
     },
     {
-      "id": 22,
-      "sizeSqm": 7,
-      "availableFrom": "2026-11-15",
-      "monthlyPrice": 8400
-    },
-    {
-      "id": 11,
-      "sizeSqm": 13.5,
-      "availableFrom": "2026-11-30",
-      "monthlyPrice": 16200
+      "id": 9,
+      "sizeSqm": 20,
+      "availableFrom": "2027-02-01",
+      "monthlyPrice": 24000
     }
   ]
 }
