@@ -93,7 +93,7 @@ export default function LeadForm() {
         </label>
         <label className="block">
           <span className="block text-sm font-semibold text-primary-950 mb-2">Önskat startdatum</span>
-          <input name="startDate" value={values.startDate} onChange={update} placeholder="Till exempel november 2026" maxLength={40} className="input-field" />
+          <input name="startDate" value={values.startDate} onChange={update} placeholder="Till exempel februari 2027" maxLength={40} className="input-field" />
         </label>
       </div>
       <label className="block">

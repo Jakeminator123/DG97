@@ -46,4 +46,4 @@ Det här är ett sätt att ordna frågor och kostnadsunderlag. Avtalsfrågor som
 
 Skriv varför ett alternativ verkar passa bäst och vilka svar ni fortfarande behöver. Om beslutet senare ska förklaras för en kollega slipper ni börja om från muntliga minnen av en visning.
 
-För DG97 gäller de aktuella uppgifter ni får via [dg97.se](https://www.dg97.se/kontakt/). Här i guiden finns inga prislistor. Läs gärna även [vilka kostnadsfrågor som behöver besvaras](/blogg/vad-kostar-ett-kontorshotell-i-stockholm) innan ni skickar förfrågan.
+För DG97 gäller de aktuella uppgifter ni får via [dg97.se](https://www.dg97.se/kontakt/). Här i guiden finns inga prislistor. Läs gärna även [vilka kostnadsfrågor som behöver besvaras](/blogg/vad-kostar-ett-kontorshotell-i-stockholm-2026) innan ni skickar förfrågan.

@@ -1,4 +1,5 @@
 ---
+noindex: true
 title: Utskrifter och dokument på ett delat kontor
 date: '2025-11-02'
 modifiedDate: '2026-10-02'

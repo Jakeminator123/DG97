@@ -25,11 +25,9 @@ const DG97_BUSINESS = {
 };
 const PRICE_ALLOWED_PATHS = [
   '/lediga-rum',
-  '/blogg/vad-kostar-ett-kontorshotell-i-stockholm',
   '/blogg/vad-kostar-ett-kontorshotell-i-stockholm-2026',
 ];
 const PRICE_ALLOWED_SLUGS = [
-  'vad-kostar-ett-kontorshotell-i-stockholm',
   'vad-kostar-ett-kontorshotell-i-stockholm-2026',
 ];
 const LEDIGA_RUM_CSV_URL = process.env.LEDIGA_RUM_CSV_URL

@@ -1,4 +1,6 @@
 ---
+draft: true
+# Ersatt av vad-kostar-ett-kontorshotell-i-stockholm-2026 (301 i next.config.js).
 title: Vad kostar ett kontorshotell i Stockholm?
 date: '2023-02-12'
 modifiedDate: '2026-10-03'

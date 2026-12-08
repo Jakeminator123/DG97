@@ -42,6 +42,6 @@ Matrisen ger frågor, inte ett automatiskt svar. Ett eget rum kan fortfarande ha
 
 Låt alla som ska arbeta på kontoret beskriva vad som brukar störa arbetsdagen. Den som oftast bokar lokalen kanske inte är den som pratar mest i telefon eller behöver mest bordsyta. Bestäm sedan vilka behov som är gemensamma och vilka som kräver en särskild lösning.
 
-Jämför också erbjudandenas innehåll innan ni jämför pris. Vår guide om [kostnader för kontorshotell](/blogg/vad-kostar-ett-kontorshotell-i-stockholm) hjälper er att ställa samma frågor till olika alternativ.
+Jämför också erbjudandenas innehåll innan ni jämför pris. Vår guide om [kostnader för kontorshotell](/blogg/vad-kostar-ett-kontorshotell-i-stockholm-2026) hjälper er att ställa samma frågor till olika alternativ.
 
 DG97 beskriver sitt kontor och sin inriktning på [huvudwebbplatsen](https://www.dg97.se/om-oss/). Använd den informationen som start och be om ett aktuellt förslag som passar just ert sätt att arbeta.

@@ -1,4 +1,5 @@
 ---
+noindex: true
 title: Möblerna att prova under en kontorsvisning
 date: '2025-10-15'
 modifiedDate: '2026-10-02'

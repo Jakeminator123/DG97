@@ -1,4 +1,5 @@
 ---
+noindex: true
 title: Kök och fikapauser på det delade kontoret
 date: '2025-10-15'
 modifiedDate: '2026-10-02'

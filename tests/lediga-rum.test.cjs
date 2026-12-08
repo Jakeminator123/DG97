@@ -117,7 +117,7 @@ test('plan follows dg97.se: 21 offices (1–21) plus two conference rooms (22 an
   assert.equal(plan.rooms.find(room => room.rum === 22).name, 'Konferensrum vid rum 21');
   assert.equal(plan.rooms.find(room => room.rum === 23).type, 'konferensrum');
   assert.equal(plan.rooms.find(room => room.rum === 23).name, 'Konferensrum vid rum 8 och 9');
-  // dg97.se draws room 5 over the two old shapes 5 and 6 (MyCruise 5+6, 34 kvm).
+  // dg97.se draws room 5 over the two old shapes 5 and 6 (34 kvm in dg97.se's feed).
   assert.equal(plan.rooms.find(room => room.rum === 5).points, '387,47 478,47 478,100 387,100');
   assert.equal(plan.rooms.find(room => room.rum === 23).points, '452,170 489,170 489,219 452,219');
   assert.equal(plan.viewBox, '0 0 582 609');

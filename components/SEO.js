@@ -5,7 +5,7 @@ export default function SEO({
   title,
   description = 'Privata kontorsrum på Drottninggatan 97 i Vasastan. Se lediga rum, läs om kontorshotell nära Odenplan och ta kontakt via dg97.se.',
   path = '', image = DEFAULT_OG_IMAGE, type = 'website', article = null,
-  breadcrumbs = [], noindex = false, faq = null, pageType = 'WebPage', imageGallery = [],
+  breadcrumbs = [], noindex = false, faq = null, pageType = 'WebPage', imageGallery = [], jsonLd = [],
 }) {
   const fullUrl = new URL(path || '/', GUIDE_URL).href;
   const imageUrl = new URL(image || DEFAULT_OG_IMAGE, GUIDE_URL).href;
@@ -101,7 +101,7 @@ export default function SEO({
       <link rel="icon" href="/favicon.ico" />
       <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
       <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-      {[localBusiness, website, page, articleData, breadcrumbData, faqData].filter(Boolean).map((data, index) => (
+      {[localBusiness, website, page, articleData, breadcrumbData, faqData, ...(Array.isArray(jsonLd) ? jsonLd : [])].filter(Boolean).map((data, index) => (
         <script key={index} type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }} />
       ))}
