@@ -1,5 +1,5 @@
 {
- "source": "Ny planskiss med rumsnummer 1–23 (Jakob Eberg, 2026-10-03). Polygoner i bildens pixelkoordinater.",
+ "source": "dg97.se/planritning (21 kontorsrum + två konferensrum), 2026-12-08. Samma koordinatsystem som planskissen (582 x 609).",
  "coordinateSystem": "image pixels, origin top-left (matches viewBox)",
  "viewBox": "0 0 582 609",
  "image": {
@@ -34,9 +34,10 @@
  ],
  "roomsNotOnPlan": [],
  "conferenceRooms": [
+  22,
   23
  ],
- "note": "Rum 1–22 är kontorsrum. Aktuell ledighet visas enbart från den publicerade rumsfeeden. Rum 23 är konferensrum: har separat färg, gratis för kontorshyresgäster, externa kunder 500 kr/h exkl. moms, och visas aldrig som ledigt kontorsrum.",
+ "note": "Rum 1–21 är kontorsrum (numrering som dg97.se). Aktuell ledighet visas enbart från den publicerade rumsfeeden. 22 = Konferensrum vid rum 21, 23 = Konferensrum vid rum 8 och 9: grå färg, gratis för kontorshyresgäster, externa kunder 500 kr/h exkl. moms, visas aldrig som lediga kontorsrum.",
  "rooms": [
   {
    "rum": 1,
@@ -179,11 +180,11 @@
      47
     ],
     [
-     438,
+     478,
      47
     ],
     [
-     438,
+     478,
      100
     ],
     [
@@ -191,53 +192,20 @@
      100
     ]
    ],
-   "points": "387,47 438,47 438,100 387,100",
+   "points": "387,47 478,47 478,100 387,100",
    "label": [
-    412.5,
-    73.5
+    433,
+    68
    ],
    "bbox": [
     387,
-    47,
-    438,
-    100
-   ]
-  },
-  {
-   "rum": 6,
-   "type": "kontor",
-   "polygon": [
-    [
-     438,
-     47
-    ],
-    [
-     478,
-     47
-    ],
-    [
-     478,
-     100
-    ],
-    [
-     438,
-     100
-    ]
-   ],
-   "points": "438,47 478,47 478,100 438,100",
-   "label": [
-    458.0,
-    73.5
-   ],
-   "bbox": [
-    438,
     47,
     478,
     100
    ]
   },
   {
-   "rum": 7,
+   "rum": 6,
    "type": "kontor",
    "polygon": [
     [
@@ -259,8 +227,8 @@
    ],
    "points": "478,47 516,47 516,100 478,100",
    "label": [
-    497.0,
-    73.5
+    497,
+    67
    ],
    "bbox": [
     478,
@@ -270,7 +238,7 @@
    ]
   },
   {
-   "rum": 8,
+   "rum": 7,
    "type": "kontor",
    "polygon": [
     [
@@ -300,8 +268,8 @@
    ],
    "points": "516,47 556,47 556,102 508,124 508,101 516,101",
    "label": [
-    533.6,
-    81.3
+    535,
+    66
    ],
    "bbox": [
     508,
@@ -311,7 +279,7 @@
    ]
   },
   {
-   "rum": 9,
+   "rum": 8,
    "type": "kontor",
    "polygon": [
     [
@@ -333,8 +301,8 @@
    ],
    "points": "508,125 563,104 563,168 508,168",
    "label": [
-    537.3,
-    140.9
+    540,
+    138
    ],
    "bbox": [
     508,
@@ -344,7 +312,7 @@
    ]
   },
   {
-   "rum": 10,
+   "rum": 9,
    "type": "kontor",
    "polygon": [
     [
@@ -366,8 +334,8 @@
    ],
    "points": "508,168 563,168 563,219 508,219",
    "label": [
-    535.5,
-    193.5
+    540,
+    192
    ],
    "bbox": [
     508,
@@ -377,7 +345,7 @@
    ]
   },
   {
-   "rum": 11,
+   "rum": 10,
    "type": "kontor",
    "polygon": [
     [
@@ -399,8 +367,8 @@
    ],
    "points": "433,223 478,223 478,261 433,261",
    "label": [
-    455.5,
-    242.0
+    455,
+    239
    ],
    "bbox": [
     433,
@@ -410,7 +378,7 @@
    ]
   },
   {
-   "rum": 12,
+   "rum": 11,
    "type": "kontor",
    "polygon": [
     [
@@ -432,8 +400,8 @@
    ],
    "points": "433,261 478,261 478,300 433,300",
    "label": [
-    455.5,
-    280.5
+    456,
+    279
    ],
    "bbox": [
     433,
@@ -443,7 +411,7 @@
    ]
   },
   {
-   "rum": 13,
+   "rum": 12,
    "type": "kontor",
    "polygon": [
     [
@@ -465,8 +433,8 @@
    ],
    "points": "433,300 478,300 478,339 433,339",
    "label": [
-    455.5,
-    319.5
+    456,
+    320
    ],
    "bbox": [
     433,
@@ -476,7 +444,7 @@
    ]
   },
   {
-   "rum": 14,
+   "rum": 13,
    "type": "kontor",
    "polygon": [
     [
@@ -506,8 +474,8 @@
    ],
    "points": "433,339 478,339 478,342 488,352 488,383 433,383",
    "label": [
-    459.7,
-    361.6
+    458,
+    361
    ],
    "bbox": [
     433,
@@ -517,7 +485,7 @@
    ]
   },
   {
-   "rum": 15,
+   "rum": 14,
    "type": "kontor",
    "polygon": [
     [
@@ -539,8 +507,8 @@
    ],
    "points": "509,220 561,220 561,287 509,287",
    "label": [
-    535.0,
-    253.5
+    537,
+    253
    ],
    "bbox": [
     509,
@@ -550,7 +518,7 @@
    ]
   },
   {
-   "rum": 16,
+   "rum": 15,
    "type": "kontor",
    "polygon": [
     [
@@ -580,8 +548,8 @@
    ],
    "points": "509,287 561,287 561,313 522,313 522,308 509,308",
    "label": [
-    536.0,
-    299.5
+    540,
+    299
    ],
    "bbox": [
     509,
@@ -591,7 +559,7 @@
    ]
   },
   {
-   "rum": 17,
+   "rum": 16,
    "type": "kontor",
    "polygon": [
     [
@@ -613,8 +581,8 @@
    ],
    "points": "522,313 561,313 561,338 522,338",
    "label": [
-    541.5,
-    325.5
+    545,
+    327
    ],
    "bbox": [
     522,
@@ -624,7 +592,7 @@
    ]
   },
   {
-   "rum": 18,
+   "rum": 17,
    "type": "kontor",
    "polygon": [
     [
@@ -646,8 +614,8 @@
    ],
    "points": "522,338 561,338 561,364 522,364",
    "label": [
-    541.5,
-    351.0
+    544,
+    351
    ],
    "bbox": [
     522,
@@ -657,7 +625,7 @@
    ]
   },
   {
-   "rum": 19,
+   "rum": 18,
    "type": "kontor",
    "polygon": [
     [
@@ -679,8 +647,8 @@
    ],
    "points": "522,364 561,364 561,404 522,404",
    "label": [
-    541.5,
-    384.0
+    544,
+    383
    ],
    "bbox": [
     522,
@@ -690,7 +658,7 @@
    ]
   },
   {
-   "rum": 20,
+   "rum": 19,
    "type": "kontor",
    "polygon": [
     [
@@ -712,8 +680,8 @@
    ],
    "points": "522,404 561,404 561,443 522,443",
    "label": [
-    541.5,
-    423.5
+    541,
+    425
    ],
    "bbox": [
     522,
@@ -723,7 +691,7 @@
    ]
   },
   {
-   "rum": 21,
+   "rum": 20,
    "type": "kontor",
    "polygon": [
     [
@@ -745,8 +713,8 @@
    ],
    "points": "522,443 561,443 561,482 522,482",
    "label": [
-    541.5,
-    462.5
+    543,
+    460
    ],
    "bbox": [
     522,
@@ -756,7 +724,7 @@
    ]
   },
   {
-   "rum": 22,
+   "rum": 21,
    "type": "kontor",
    "polygon": [
     [
@@ -778,8 +746,8 @@
    ],
    "points": "522,482 561,482 561,508 522,508",
    "label": [
-    541.5,
-    495.0
+    543,
+    493
    ],
    "bbox": [
     522,
@@ -789,7 +757,7 @@
    ]
   },
   {
-   "rum": 23,
+   "rum": 22,
    "type": "konferensrum",
    "polygon": [
     [
@@ -811,15 +779,50 @@
    ],
    "points": "506,508 563,508 563,554 506,554",
    "label": [
-    534.5,
-    531.0
+    535,
+    531
    ],
    "bbox": [
     506,
     508,
     563,
     554
-   ]
+   ],
+   "name": "Konferensrum vid rum 21"
+  },
+  {
+   "rum": 23,
+   "type": "konferensrum",
+   "polygon": [
+    [
+     452,
+     170
+    ],
+    [
+     489,
+     170
+    ],
+    [
+     489,
+     219
+    ],
+    [
+     452,
+     219
+    ]
+   ],
+   "points": "452,170 489,170 489,219 452,219",
+   "label": [
+    471,
+    196
+   ],
+   "bbox": [
+    452,
+    170,
+    489,
+    219
+   ],
+   "name": "Konferensrum vid rum 8 och 9"
   }
  ]
 }

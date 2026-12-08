@@ -87,30 +87,30 @@ try {
     if (path === '/lediga-rum') {
       assert.match(html, /canonical" href="https:\/\/www\.dg97\.org\/lediga-rum"/, 'self-referencing canonical');
       assert.match(html, /Senast uppdaterad/);
-      assert.match(html, /data-listed-room="20"/);
-      assert.match(html, /data-listed-room="22"/);
-      assert.match(html, /data-listed-room="11"/);
+      assert.match(html, /data-listed-room="8"/);
+      assert.match(html, /data-listed-room="9"/);
       assert.doesNotMatch(html, /data-listed-room="1"/, 'room 1 is not in the published list');
-      assert.match(html, /12 000 kr\/mån exkl\. moms/);
-      assert.match(html, /8 400 kr\/mån exkl\. moms/);
-      assert.match(html, /16 200 kr\/mån exkl\. moms/);
+      assert.match(html, /28 750 kr\/mån exkl\. moms/);
+      assert.match(html, /24 000 kr\/mån exkl\. moms/);
       assert.match(html, /Boka visning på dg97\.se/);
       assert.match(html, /<svg\b[^>]*aria-labelledby="dg97-plan-title/);
-      assert.match(html, /data-room-id="11" data-available="true"/);
+      assert.match(html, /data-room-id="8" data-available="true"/, 'room 8 is placed on the plan');
       assert.match(html, /data-room-id="1" data-available="false"/);
-      assert.match(html, /data-room-id="20" data-available="true"/, 'room 20 is placed on the plan');
-      assert.match(html, /data-room-id="23" data-available="false"[^>]*data-room-category="conference"[^>]*data-room-type="konferensrum"/, 'room 23 is always a conference room, never an office vacancy');
-      assert.match(html, /Rum 23 · konferensrum – gratis för kontorshyresgäster/, 'room 23 shows the hourly conference price');
+      assert.match(html, /data-room-id="9" data-available="true"/, 'room 9 is placed on the plan');
+      for (const id of [22, 23]) {
+        assert.match(html, new RegExp(`data-room-id="${id}" data-available="false"[^>]*data-room-category="conference"[^>]*data-room-type="konferensrum"`), `room ${id} is always a conference room, never an office vacancy`);
+        assert.doesNotMatch(html, new RegExp(`data-listed-room="${id}"`), `conference room ${id} is never listed`);
+      }
+      assert.match(html, /Rum 22 och 23 · konferensrum – gratis för kontorshyresgäster/, 'legend names both conference rooms');
       assert.doesNotMatch(html, /hyrs inte ut/i, 'no contradictory "hyrs inte ut" text anywhere on the page');
       assert.match(html, /href="https:\/\/www\.dg97\.se\/konferensrum-vasastan\/\?utm_source=dg97\.org/, 'conference room links to dg97.se');
       assert.match(html, /Kontorsrum · kan hyras/, 'rentable offices are distinguished from current vacancies');
-      assert.doesNotMatch(html, /data-listed-room="23"/, 'conference room is never listed');
       assert.doesNotMatch(html, /Rum utanför ritningen/, 'all rooms are on the plan');
       assert.match(html, /data-plan-overview="true"/, 'plan uses the simplified vector overview');
       assert.match(html, /aria-label="Zooma in"/, 'floor plan supports zoom');
       assert.match(html, /Information om valt rum/, 'floor plan has a persistent selection panel');
-      // Datumberoende: efter 30 nov visas rummet som "ledigt nu".
-      assert.match(html, /från 30 nov|ledigt från 30 november|ledigt nu/);
+      // Datumberoende: efter 1 feb 2027 visas rummen som "ledigt nu".
+      assert.match(html, /från 1 feb|ledigt från 1 februari|ledigt nu/);
       const planSvg = html.match(/<svg\b[^>]*aria-labelledby="dg97-plan-title[^"]*"[\s\S]*?<\/svg>/);
       assert.ok(planSvg, 'floor plan svg is present');
       assert.doesNotMatch(planSvg[0], /\d[\d\s.,]*\s*kr/, 'floor plan has no prices');
@@ -138,7 +138,7 @@ try {
   const planPayload = await planFeed.json();
   if (planFeed.status === 200) {
     assert.equal(planPayload.status, 'ok');
-    assert.ok(planPayload.rooms.every(room => room.id >= 1 && room.id <= 22));
+    assert.ok(planPayload.rooms.every(room => room.id >= 1 && room.id <= 21));
     assert.ok(planPayload.rooms.every(room => Object.keys(room).join(',') === 'id,area,available,date'));
   } else {
     assert.deepEqual(planPayload, { status: 'unavailable', rooms: [] });

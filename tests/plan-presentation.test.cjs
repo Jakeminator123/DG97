@@ -10,7 +10,12 @@ test('room 23 never becomes rentable even when vacancy data contradicts the plan
 
 test('rentable office category does not imply a published vacancy', () => {
   assert.equal(getRoomCategory({ rum: 1, type: 'kontor' }, null), 'office');
-  assert.equal(getRoomCategory({ rum: 22, type: 'kontor' }, { id: 22 }), 'vacant');
+  assert.equal(getRoomCategory({ rum: 21, type: 'kontor' }, { id: 21 }), 'vacant');
+});
+
+test('conference rooms 22 and 23 are never rentable offices', () => {
+  assert.equal(getRoomCategory({ rum: 22, type: 'konferensrum' }, { id: 22 }), 'conference');
+  assert.equal(getRoomCategory({ rum: 22, type: 'kontor' }, { id: 22 }, [22, 23]), 'conference');
 });
 
 test('conference metadata overrides a published vacancy and unknown rooms are not labelled rentable', () => {
