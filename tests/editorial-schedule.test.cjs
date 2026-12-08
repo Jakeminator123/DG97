@@ -129,7 +129,7 @@ test('published guides keep the site-wide price ban except the dated DG97 worked
   for (const post of getPosts()) {
     const { content } = matter.read(path.join(root, 'content/posts', `${post.slug}.md`));
     if (PRICE_ALLOWED_SLUGS.includes(post.slug)) {
-      assert.match(content, /Exempel: så räknar DG97 \(oktober 2026\)/, post.slug);
+      assert.match(content, /Exempel: så räknar DG97 \(december 2026\)/, post.slug);
       assert.match(content, /1 200 kr\/kvm\/mån exkl\. moms/, post.slug);
       assert.match(content, /exkl\. moms/, post.slug);
       assert.match(content, /\/lediga-rum/, post.slug);

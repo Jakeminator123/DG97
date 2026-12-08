@@ -5,12 +5,14 @@ import OfficialCTA from '../components/OfficialCTA';
 import FloorPlan from '../components/FloorPlan';
 import LocationMap from '../components/LocationMap';
 import Dg97Links from '../components/Dg97Links';
-import { DG97_VACANCY_URL, LEDIGA_RUM_REVALIDATE_SECONDS } from '../config/site';
+import { DG97_VACANCY_URL, LEDIGA_RUM_REVALIDATE_SECONDS, GUIDE_URL, DG97_BUSINESS } from '../config/site';
+import { buildRoomOffersJsonLd } from '../lib/lediga-rum-schema';
 import { formatSek, loadLedigaRumSnapshot, toPublicSnapshot, withExclVat } from '../lib/lediga-rum';
 
 export default function LedigaRum({ snapshot }) {
   const { pricePerSqm, pricePerSqmOver24, largeFromSqm } = snapshot.pricingModel;
   const fromPrice = snapshot.cheapestMonthlyLabel;
+  const roomOffers = buildRoomOffersJsonLd(snapshot.rooms, { pageUrl: `${GUIDE_URL}/lediga-rum`, sellerId: DG97_BUSINESS.schemaId });
   return (
     <Layout
       title={fromPrice
@@ -19,6 +21,7 @@ export default function LedigaRum({ snapshot }) {
       description="Publicerade lediga rum på DG97 vid Odenplan: storlek, datum och hur hyran räknas. Priser anges alltid exkl. moms. Bokning sker på dg97.se."
       path="/lediga-rum"
       breadcrumbs={[{ name: 'Hem', path: '/' }, { name: 'Lediga rum', path: '/lediga-rum' }]}
+      jsonLd={roomOffers ? [roomOffers] : []}
     >
       <GuideHero title="Lediga kontorsrum hos DG97 i Vasastan">
         <p>
@@ -78,7 +81,7 @@ export default function LedigaRum({ snapshot }) {
                 </thead>
                 <tbody className="text-neutral-700">
                   {snapshot.rooms.map(room => (
-                    <tr key={room.id} data-listed-room={room.id} className="border-t border-primary-100">
+                    <tr key={room.id} id={`rum-${room.id}`} data-listed-room={room.id} className="border-t border-primary-100">
                       <th scope="row" className="p-5 font-semibold text-primary-950">{`Rum ${room.id}`}</th>
                       <td className="p-5">{room.sizeLabel}</td>
                       <td className="p-5">{room.availabilityLabel}</td>
@@ -109,7 +112,7 @@ export default function LedigaRum({ snapshot }) {
               All-inclusive betyder att du jämför mot en egen lokal där möbler, internet,
               städning, kaffe och mötesytor ofta är extra rader. Räkna samma innehåll i
               båda offerterna, och kontrollera moms och tillägg. Mer om det i{' '}
-              <Link href="/blogg/vad-kostar-ett-kontorshotell-i-stockholm" className="text-primary-700 underline underline-offset-4">
+              <Link href="/blogg/vad-kostar-ett-kontorshotell-i-stockholm-2026" className="text-primary-700 underline underline-offset-4">
                 guidens artikel om vad ett kontorshotell kostar
               </Link>.
             </p>

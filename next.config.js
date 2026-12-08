@@ -28,6 +28,16 @@ const nextConfig = {
     formats: ['image/avif', 'image/webp'],
     minimumCacheTTL: 31536000,
   },
+  // Äldre prisguiden är ersatt av 2026-versionen. 301 så att länkkraft och bokmärken följer med.
+  async redirects() {
+    return [
+      {
+        source: '/blogg/vad-kostar-ett-kontorshotell-i-stockholm',
+        destination: '/blogg/vad-kostar-ett-kontorshotell-i-stockholm-2026',
+        statusCode: 301,
+      },
+    ];
+  },
   // Enable compression (gzip/brotli)
   compress: true,
   // Security headers (disabled in dev to prevent white screen)

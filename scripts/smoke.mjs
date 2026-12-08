@@ -46,7 +46,11 @@ function checkGuide(html, path) {
   assert.ok(schemas.some(schema => schema['@type'] === 'WebSite' && schema.url === 'https://www.dg97.org'), `${path} website schema`);
   assert.ok(schemas.some(schema => schema.publisher?.['@id'] === DG97_BUSINESS.schemaId && schema.publisher?.url === 'https://www.dg97.se'), `${path} publisher points to dg97.se LocalBusiness`);
   assert.ok(schemas.some(schema => schema['@type'] === 'LocalBusiness' && schema.url === 'https://www.dg97.se' && schema['@id'] === DG97_BUSINESS.schemaId), `${path} LocalBusiness points to dg97.se`);
-  assert.doesNotMatch(JSON.stringify(schemas), /"(?:price|priceRange|aggregateRating|reviewCount|review|hasOfferCatalog)"|ReservationConfirmed|SearchAction/, `${path} no unsupported business claims`);
+  // /lediga-rum har ett ItemList med Offer (pris exkl. moms) för publicerade lediga rum; alla andra sidor saknar prisclaims.
+  const forbidden = path === '/lediga-rum'
+    ? /"(?:priceRange|aggregateRating|reviewCount|review|hasOfferCatalog)"|ReservationConfirmed|SearchAction/
+    : /"(?:price|priceRange|aggregateRating|reviewCount|review|hasOfferCatalog)"|ReservationConfirmed|SearchAction/;
+  assert.doesNotMatch(JSON.stringify(schemas), forbidden, `${path} no unsupported business claims`);
   if (!path.startsWith('/blogg/')) {
     assert.match(html, new RegExp(DEFAULT_OG_IMAGE.replace(/\//g, '\\/')), `${path} default og image`);
   }
@@ -107,6 +111,17 @@ try {
       assert.match(html, /Kontorsrum · kan hyras/, 'rentable offices are distinguished from current vacancies');
       assert.doesNotMatch(html, /Rum utanför ritningen/, 'all rooms are on the plan');
       assert.match(html, /data-plan-overview="true"/, 'plan uses the simplified vector overview');
+      const ledigaSchemas = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/g)].map(match => JSON.parse(match[1]));
+      const itemList = ledigaSchemas.find(schema => schema['@type'] === 'ItemList');
+      assert.ok(itemList, 'lediga-rum has ItemList structured data');
+      assert.ok(itemList.itemListElement.length >= 1, 'ItemList lists the published vacant rooms');
+      for (const entry of itemList.itemListElement) {
+        assert.equal(entry.item['@type'], 'Offer');
+        assert.equal(entry.item.priceCurrency, 'SEK');
+        assert.equal(entry.item.priceSpecification.valueAddedTaxIncluded, false, 'offer prices are exkl. moms');
+        assert.ok(html.includes(`id="rum-${entry.item['@id'].split('#rum-')[1]}"`), 'offer id points at a room row');
+      }
+      assert.equal(itemList.itemListElement.length, (html.match(/data-listed-room=/g) || []).length, 'ItemList matches the visible table');
       assert.match(html, /aria-label="Zooma in"/, 'floor plan supports zoom');
       assert.match(html, /Information om valt rum/, 'floor plan has a persistent selection panel');
       // Datumberoende: efter 1 feb 2027 visas rummen som "ledigt nu".
@@ -171,6 +186,17 @@ try {
   const sitemap = await fetch(`${base}/sitemap-0.xml`).then(response => response.text());
   assert.doesNotMatch(sitemap, new RegExp(draftSlug), 'Drafts are excluded from the sitemap');
   assert.match(sitemap, /https:\/\/www\.dg97\.org\/lediga-rum</, '/lediga-rum is in the sitemap');
+  assert.doesNotMatch(sitemap, /2026-10-18T02:41/, 'sitemap lastmod is no longer frozen');
+  const lastmods = new Set([...sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(match => match[1]));
+  assert.ok(lastmods.size > 3, 'sitemap lastmod differs between pages');
+  for (const hidden of ['/colocate', '/blogg/kaffe', '/blogg/kopiator', '/blogg/kopa-stolar', '/blogg/barnvakter-och-kontorshotell']) {
+    assert.ok(!sitemap.includes(`https://www.dg97.org${hidden}<`), `${hidden} (noindex) is not in the sitemap`);
+    const noindexHtml = await fetch(`${base}${hidden}`).then(response => response.text());
+    assert.match(noindexHtml, /name="robots" content="noindex, nofollow"/, `${hidden} is noindex`);
+  }
+  const oldGuide = await fetch(`${base}/blogg/vad-kostar-ett-kontorshotell-i-stockholm`, { redirect: 'manual' });
+  assert.equal(oldGuide.status, 301, 'older price guide is permanently redirected');
+  assert.equal(new URL(oldGuide.headers.get('location'), base).pathname, '/blogg/vad-kostar-ett-kontorshotell-i-stockholm-2026');
   for (const slug of initialSlugs) {
     assert.ok(list.some(post => post.slug === slug), `${slug} initial article is published`);
     assert.equal((await fetch(`${base}/api/posts/${slug}`)).status, 200, `${slug} public API`);

@@ -1,4 +1,5 @@
 ---
+noindex: true
 title: Kontorsvalet när arbetsdag och familjeliv ska fungera
 date: '2025-10-31'
 modifiedDate: '2026-10-02'

@@ -38,6 +38,7 @@ export default function Layout({
   pageType,
   imageGallery,
   noindex = false,
+  jsonLd,
 }) {
   const router = useRouter();
   const isAdminPage = path === '/admin' || router.pathname === '/admin';
@@ -55,6 +56,7 @@ export default function Layout({
         faq={faq}
         pageType={pageType}
         imageGallery={imageGallery}
+        jsonLd={jsonLd}
         noindex={noindex || isAdminPage || ['/foretagsportal', '/404', '/loading'].includes(router.pathname)}
       />
       <a

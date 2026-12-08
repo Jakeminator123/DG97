@@ -4,7 +4,7 @@ import OfficialCTA from '../components/OfficialCTA';
 
 export default function DelatKontor() {
   return (
-    <Layout title="Eget rum och gemensamma ytor" description="Så kan du tänka kring privata kontorsrum, delade ytor och gemenskap när du väljer arbetsplats." path="/colocate">
+    <Layout title="Eget rum och gemensamma ytor" description="Så kan du tänka kring privata kontorsrum, delade ytor och gemenskap när du väljer arbetsplats." path="/colocate" noindex>
       <GuideHero title="Eget rum. En delad vardag."><p>Gemensamma ytor kan ge utrymme för möten med andra. Det egna rummet kan ge plats för teamets arbete.</p></GuideHero>
       <section className="section-container">
         <div className="max-w-3xl text-lg leading-relaxed text-neutral-700 space-y-7 mb-12">

@@ -17,7 +17,7 @@ export default function BlogPost({ post, relatedPosts }) {
   const campaign = `artikel-${post.slug}`;
   return (
     <Layout title={post.title} description={post.excerpt} path={`/blogg/${post.slug}`}
-      image={post.image} type="article" article={post} breadcrumbs={breadcrumbs}>
+      image={post.image} type="article" article={post} breadcrumbs={breadcrumbs} noindex={post.noindex}>
       <article className="section-container">
         <div className="max-w-4xl mx-auto">
           <Link href="/blogg" className="text-primary-700 underline underline-offset-4 mb-6 inline-block">Alla artiklar</Link>
@@ -63,7 +63,7 @@ export async function getStaticProps({ params }) {
     if (data.draft === true) return { notFound: true };
     return {
       props: { relatedPosts: require('../../lib/posts').getRelatedPosts(params.slug), post: {
-        slug: params.slug, title: data.title,
+        slug: params.slug, title: data.title, noindex: data.noindex === true,
         date: data.date instanceof Date ? data.date.toISOString() : (data.date || null),
         modifiedDate: data.modifiedDate instanceof Date ? data.modifiedDate.toISOString() : (data.modifiedDate || null),
         excerpt: data.excerpt || content.substring(0, 150) + '...',

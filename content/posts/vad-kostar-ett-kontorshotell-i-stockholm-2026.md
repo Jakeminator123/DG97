@@ -1,7 +1,7 @@
 ---
 title: Vad kostar ett kontorshotell i Stockholm 2026?
 date: '2026-10-18'
-modifiedDate: '2026-10-18'
+modifiedDate: '2026-12-08'
 author: DG97 Kontorshotell
 excerpt: >-
   Så jämför du hyror för kontorshotell i Stockholm 2026 – med DG97:s
@@ -16,7 +16,7 @@ sources:
 
 Ett pris på ett kontorshotell i Stockholm 2026 är bara användbart om ni vet vad som ingår. Samma siffra kan avse ett eget rum, en plats i en öppen yta eller en företagsadress. Börja därför med rummet, innehållet och momsen – inte med det lägsta frånpriset ni ser i en annons.
 
-Den här texten är skriven för den som jämför offerter just nu. Den kompletterar vår äldre genomgång av [vad som påverkar kostnaden](/blogg/vad-kostar-ett-kontorshotell-i-stockholm) och pekar vidare till [lediga rum hos DG97](/lediga-rum) och [kontakt på dg97.se](https://www.dg97.se/kontakt/).
+Den här texten är skriven för den som jämför offerter just nu. Den pekar vidare till [lediga rum hos DG97](/lediga-rum) och [kontakt på dg97.se](https://www.dg97.se/kontakt/).
 
 ## Fråga efter samma paket
 
@@ -36,7 +36,7 @@ En egen lokal i Vasastan kan se billigare ut per kvadratmeter. Lägg då till m�
 
 Flexibla avtal på vecka eller månad påverkar också kalkylen. Ett kortare åtagande kan kosta mer per månad men mindre totalt om ni inte vet hur länge teamet behöver platsen.
 
-## Exempel: så räknar DG97 (oktober 2026)
+## Exempel: så räknar DG97 (december 2026)
 
 Här är en genomräkning av DG97:s modell, så att du ser hur ytan blir en månadshyra. Det är ett räkneexempel, inte en offert.
 

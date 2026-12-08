@@ -12,7 +12,7 @@ const included = [
   ['Kaffe, frukt och läsk', 'Alltid tillgängligt i de gemensamma ytorna.'],
   ['Frukost och AW', 'Gemensam frukost minst en gång i veckan och after work ungefär en gång i månaden.'],
   ['Reception och lounge', 'En bemannad vardag och ytor att slå sig ner i.'],
-  ['Konferensrum', 'Två rum på 16 och 20 kvm, utrustade för digitala möten. Gratis för kontorshyresgäster.'],
+  ['Konferensrum', 'Två rum på 16 och 20 kvm, utrustade för digitala möten. Gratis för kontorshyresgäster; externa gäster bokar per timme.'],
   ['Telefonbås', 'Två bås för ostörda samtal.'],
   ['Copy och print', 'Utskrifter och kopiering på plats.'],
   ['Post och företagsadress', 'Posthantering och möjlighet till virtuell adress.'],
@@ -107,8 +107,8 @@ export default function Home({ featured }) {
               Rummen är möblerade för 2–6 personer. Avtal kan tecknas vecka eller månad.
             </p>
             <p className="text-lg text-neutral-700 leading-relaxed mb-8">
-              Behöver ni bara en företagsadress och några konferenstimmar finns ett virtuellt upplägg.
-              Externa gäster kan hyra konferensrum per timme.
+              Behöver ni bara en företagsadress finns ett virtuellt upplägg.
+              Konferensrummen är gratis för kontorshyresgäster, och externa gäster kan boka dem per timme.
             </p>
             <Link href="/lediga-rum" className="btn-primary">Se plan och lediga rum</Link>
           </div>
@@ -118,7 +118,12 @@ export default function Home({ featured }) {
       <section className="section-container pt-0">
         <Dg97Links
           heading="Rum, adress eller ett mötesrum för dagen"
-          intro="DG97 är inte bara kontorsrum. Välj det som passar er just nu – mer info, priser och bokning finns på dg97.se."
+          intro={(
+            <>
+              DG97 är inte bara kontorsrum. Välj det som passar er just nu – mer info, priser och bokning finns på dg97.se.
+              Konferensrummen (rum 22 och 23) hittar ni på <Link href="/lediga-rum" className="text-primary-700 underline underline-offset-4">planritningen</Link>.
+            </>
+          )}
           campaign="startsida"
         />
       </section>
